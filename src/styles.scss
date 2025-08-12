@@ -1,0 +1,382 @@
+/* Global Angular Material setup */
+@use '@angular/material' as mat;
+
+html, body {
+  height: 100%;
+  margin: 0;
+  font-family: 'Poppins', 'Inter', 'Roboto', sans-serif;
+  background: var(--background-color);
+  color: var(--text-primary);
+  line-height: 1.6;
+}
+
+/* Fresh Theme Variables */
+:root {
+  --primary-color: #4e54c8; /* Indigo Gradient */
+  --accent-color: #ff6f61;  /* Coral */
+  --warn-color: #d32f2f;    /* Deep Red */
+  --success-color: #2e7d32; /* Forest Green */
+  --background-color: #eef2f7; /* Soft bluish-gray */
+  --surface-color: rgba(255, 255, 255, 0.75); /* Glass effect */
+  --text-primary: #1f2937;
+  --text-secondary: #6b7280;
+  --card-shadow: 0 6px 24px rgba(0, 0, 0, 0.08);
+  --border-radius: 14px;
+}
+
+/* Cards with glass effect */
+.mat-mdc-card {
+  border-radius: var(--border-radius) !important;
+  backdrop-filter: blur(10px);
+  background: var(--surface-color) !important;
+  box-shadow: var(--card-shadow) !important;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.mat-mdc-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 32px rgba(0, 0, 0, 0.12) !important;
+}
+
+/* Buttons */
+.mat-mdc-button,
+.mat-mdc-raised-button {
+  border-radius: 10px !important;
+  font-weight: 500 !important;
+  text-transform: none !important;
+  letter-spacing: 0.3px !important;
+  font-family: inherit !important;
+  transition: background 0.3s ease, transform 0.2s ease;
+}
+
+.mat-mdc-raised-button:hover {
+  transform: translateY(-2px);
+}
+
+.mat-mdc-raised-button.mat-primary {
+  background: linear-gradient(135deg, var(--primary-color), #6c63ff) !important;
+  color: #fff !important;
+}
+
+.mat-mdc-raised-button.mat-accent {
+  background: linear-gradient(135deg, var(--accent-color), #ff9068) !important;
+  color: #fff !important;
+}
+
+/* Forms */
+.mat-mdc-form-field {
+  width: 100% !important;
+}
+
+.mat-mdc-text-field-wrapper {
+  border-radius: 10px !important;
+  background: rgba(255, 255, 255, 0.6);
+}
+
+/* Success & Error */
+.success-message {
+  color: var(--success-color);
+  background-color: rgba(46, 125, 50, 0.1);
+  border: 1px solid var(--success-color);
+  border-radius: 8px;
+  padding: 12px;
+  margin: 8px 0;
+}
+
+.error-message {
+  color: var(--warn-color);
+  background-color: rgba(211, 47, 47, 0.1);
+  border: 1px solid var(--warn-color);
+  border-radius: 8px;
+  padding: 12px;
+  margin: 8px 0;
+}
+
+/* Containers */
+.page-container {
+  padding: 28px;
+  max-width: 1200px;
+  margin: auto;
+}
+
+.form-container {
+  max-width: 600px;
+  margin: auto;
+  padding: 28px;
+  background: var(--surface-color);
+  border-radius: var(--border-radius);
+  box-shadow: var(--card-shadow);
+}
+
+/* Form sections */
+.form-section {
+  margin-bottom: 20px;
+}
+
+.form-section h3 {
+  color: var(--primary-color);
+  margin-bottom: 12px;
+  font-weight: 600;
+}
+
+/* Tables */
+.mat-mdc-table {
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: var(--card-shadow);
+  background: var(--surface-color);
+}
+
+.mat-mdc-header-row {
+  background: linear-gradient(135deg, var(--primary-color), #6c63ff);
+  color: white;
+}
+
+.mat-mdc-header-cell {
+  font-weight: 600 !important;
+  color: white !important;
+}
+
+/* Animations */
+.fade-in {
+  animation: fadeIn 0.6s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.slide-in {
+  animation: slideIn 0.4s ease-out;
+}
+
+@keyframes slideIn {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(0); }
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #d1d5db;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--primary-color);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #5a4bff;
+}
+
+/* Mobile Responsive */
+@media (max-width: 900px) {
+  .page-container {
+    padding: 16px;
+  }
+  .form-container {
+    padding: 16px;
+  }
+  .mat-mdc-card {
+    margin: 8px 0;
+  }
+}
+
+// /* You can add global styles to this file, and also import other style files */
+// @use '@angular/material' as mat;
+
+// html, body { height: 100%; }
+// body { margin: 0; font-family: 'Inter', 'Roboto', 'Helvetica Neue', Arial, sans-serif; background: var(--background-color); color: var(--text-primary); }
+
+// /* Unique Modern Theme Colors */
+// :root {
+//   --primary-color: #009688; /* Teal */
+//   --accent-color: #ff9800; /* Orange */
+//   --warn-color: #e53935;   /* Red */
+//   --success-color: #43a047; /* Green */
+//   --background-color: #f4f7fa; /* Soft gray */
+//   --surface-color: #ffffff;
+//   --text-primary: #222b45;
+//   --text-secondary: #7b8a97;
+//   --card-shadow: 0 4px 24px rgba(0,0,0,0.08);
+//   --border-radius: 16px;
+// }
+
+// /* Global styles */
+// .mat-mdc-card {
+//   border-radius: var(--border-radius) !important;
+//   box-shadow: var(--card-shadow) !important;
+//   background: var(--surface-color) !important;
+//   transition: box-shadow 0.3s, background 0.3s !important;
+// }
+
+// .mat-mdc-card:hover {
+//   box-shadow: 0 8px 32px rgba(0,0,0,0.13) !important;
+//   background: #f9fafb !important;
+// }
+
+// .mat-mdc-button, .mat-mdc-raised-button {
+//   border-radius: 8px !important;
+//   font-weight: 600 !important;
+//   text-transform: none !important;
+//   letter-spacing: 0.2px !important;
+//   font-family: inherit !important;
+// }
+
+// .mat-mdc-raised-button.mat-primary {
+//   background: var(--primary-color) !important;
+//   color: #fff !important;
+// }
+
+// .mat-mdc-raised-button.mat-accent {
+//   background: var(--accent-color) !important;
+//   color: #fff !important;
+// }
+
+// .mat-mdc-form-field {
+//   width: 100% !important;
+// }
+
+// .mat-mdc-text-field-wrapper {
+//   border-radius: 8px !important;
+// }
+
+// /* Success message styles */
+// .success-message {
+//   color: var(--success-color);
+//   background-color: rgba(67, 160, 71, 0.08);
+//   border: 1px solid var(--success-color);
+//   border-radius: 8px;
+//   padding: 12px;
+//   margin: 8px 0;
+// }
+
+// /* Error message styles */
+// .error-message {
+//   color: var(--warn-color);
+//   background-color: rgba(229, 57, 53, 0.08);
+//   border: 1px solid var(--warn-color);
+//   border-radius: 8px;
+//   padding: 12px;
+//   margin: 8px 0;
+// }
+
+// /* Loading spinner styles */
+// .loading-spinner {
+//   display: flex;
+//   justify-content: center;
+//   align-items: center;
+//   height: 200px;
+// }
+
+// /* Page container styles */
+// .page-container {
+//   padding: 32px;
+//   max-width: 1200px;
+//   margin: 0 auto;
+// }
+
+// /* Form styles */
+// .form-container {
+//   max-width: 600px;
+//   margin: 0 auto;
+//   padding: 32px;
+//   background: var(--surface-color);
+//   border-radius: var(--border-radius);
+//   box-shadow: var(--card-shadow);
+// }
+
+// .form-section {
+//   margin-bottom: 24px;
+// }
+
+// .form-section h3 {
+//   color: var(--primary-color);
+//   margin-bottom: 16px;
+//   font-weight: 600;
+// }
+
+// /* Table styles */
+// .mat-mdc-table {
+//   border-radius: 8px;
+//   overflow: hidden;
+//   box-shadow: var(--card-shadow);
+//   background: var(--surface-color);
+// }
+
+// .mat-mdc-header-row {
+//   background-color: var(--primary-color);
+//   color: white;
+// }
+
+// .mat-mdc-header-cell {
+//   color: white !important;
+//   font-weight: 600 !important;
+// }
+
+// /* Responsive design */
+// @media (max-width: 900px) {
+//   .page-container {
+//     padding: 16px;
+//   }
+//   .form-container {
+//     padding: 16px;
+//   }
+//   .mat-mdc-card {
+//     margin: 8px;
+//   }
+// }
+
+// /* Animation classes */
+// .fade-in {
+//   animation: fadeIn 0.5s ease-in;
+// }
+
+// @keyframes fadeIn {
+//   from {
+//     opacity: 0;
+//     transform: translateY(20px);
+//   }
+//   to {
+//     opacity: 1;
+//     transform: translateY(0);
+//   }
+// }
+
+// .slide-in {
+//   animation: slideIn 0.3s ease-out;
+// }
+
+// @keyframes slideIn {
+//   from {
+//     transform: translateX(-100%);
+//   }
+//   to {
+//     transform: translateX(0);
+//   }
+// }
+
+// /* Custom scrollbar */
+// ::-webkit-scrollbar {
+//   width: 8px;
+// }
+
+// ::-webkit-scrollbar-track {
+//   background: #e0e0e0;
+//   border-radius: 4px;
+// }
+
+// ::-webkit-scrollbar-thumb {
+//   background: var(--primary-color);
+//   border-radius: 4px;
+// }
+
+// ::-webkit-scrollbar-thumb:hover {
+//   background: #00796b;
+// } 
